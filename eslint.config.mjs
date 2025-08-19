@@ -11,6 +11,10 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // Le decimos a ESLint que ignore los componentes de Aceternity UI
+  {
+    ignores: ["src/components/ui/**"],
+  },
 ];
 
 export default eslintConfig;
