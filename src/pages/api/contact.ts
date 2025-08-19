@@ -20,9 +20,9 @@ export default async function handler(
 
   try {
     await resend.emails.send({
-      from: "Nexus Web <contacto@TU-DOMINIO.COM>", // Usa tu dominio verificado
-      to: "TU_EMAIL_PERSONAL@gmail.com", // El email donde recibirás los mensajes
-      subject: `Nuevo Mensaje de ${name} desde NexusWeb`,
+      from: "Nexus Contact Form <onboarding@resend.dev>", // Usa tu dominio verificado
+      to: "sebas.lozano.reyes@gmail.com", // El email donde recibirás los mensajes
+      subject: `Nuevo Mensaje de ${name} desde Nexus`,
       react: ContactFormEmail({
         name: name,
         email: email,
