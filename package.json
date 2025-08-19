@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-email/render": "^1.2.0",
     "@tabler/icons-react": "^3.34.1",
     "@tailwindcss/cli": "^4.1.12",
     "class-variance-authority": "^0.7.1",
