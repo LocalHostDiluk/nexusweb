@@ -1,23 +1,38 @@
-import { EmailTemplate } from "@/components/web/email-template";
+// src/pages/api/contact.ts
+
+import type { NextApiRequest, NextApiResponse } from "next";
 import { Resend } from "resend";
+// 1. Importamos la plantilla desde su nueva ubicación correcta
+import { ContactFormEmail } from "@/emails/ContactFormEmail";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function POST() {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
+  // 2. Extraemos los datos del formulario que nos envía el frontend
+  const { name, email, message } = req.body;
+
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: "Todos los campos son requeridos." });
+  }
+
   try {
-    const { data, error } = await resend.emails.send({
-      from: "Acme <onboarding@resend.dev>",
-      to: ["delivered@resend.dev"],
-      subject: "Hello world",
-      react: EmailTemplate({ firstName: "John" }),
+    await resend.emails.send({
+      from: "Nexus Web <contacto@TU-DOMINIO.COM>", // Usa tu dominio verificado
+      to: "TU_EMAIL_PERSONAL@gmail.com", // El email donde recibirás los mensajes
+      subject: `Nuevo Mensaje de ${name} desde NexusWeb`,
+      react: ContactFormEmail({
+        name: name,
+        email: email,
+        message: message,
+      }),
     });
 
-    if (error) {
-      return Response.json({ error }, { status: 500 });
-    }
-
-    return Response.json(data);
+    res.status(200).json({ message: "Mensaje enviado con éxito." });
   } catch (error) {
-    return Response.json({ error }, { status: 500 });
+    console.error(error);
+    res.status(500).json({ error: "Error al enviar el mensaje." });
   }
 }
