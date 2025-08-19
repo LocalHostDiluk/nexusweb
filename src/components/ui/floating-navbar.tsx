@@ -1,7 +1,7 @@
 // components/ui/floating-navbar.tsx
 
 "use client";
-import React, { useState } from "react";
+import React, { JSX, useState } from "react";
 import {
   motion,
   AnimatePresence,
