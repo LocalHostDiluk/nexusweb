@@ -22,7 +22,7 @@ export default function HomePage() {
       <DotBackgroundDemo className="py-20 md:py-40 -mt-20 md:-mt-40">
         <TypewriterEffect words={words} className="text-4xl font-bold" />
         <div className="h-12"></div>
-        <ServicesGrid />
+        <ServicesGrid limit={5} />
       </DotBackgroundDemo>
 
       <div className="py-20 bg-black">

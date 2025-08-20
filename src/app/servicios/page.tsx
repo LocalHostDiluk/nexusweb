@@ -1,10 +1,9 @@
 // src/app/servicios/page.tsx
 
-import { AuroraBackground } from "@/components/ui/aurora-background";
-import { DotBackgroundDemo } from "@/components/ui/dot-background";
-import { PricingTiers } from "@/components/web/PricingTiers";
 import { ServicesGrid } from "@/components/web/ServicesGrid";
-
+import { AuroraBackground } from "@/components/ui/aurora-background";
+import { PricingTiers } from "@/components/web/PricingTiers";
+import { DotBackgroundDemo } from "@/components/ui/dot-background";
 
 export default function ServiciosPage() {
   const HeaderContent = () => (
@@ -23,16 +22,22 @@ export default function ServiciosPage() {
 
   return (
     <div className="bg-black">
-      {/* --- VERSIÓN PARA ESCRITORIO (Sin cambios) --- */}
-      <div className="hidden md:block">
-        <AuroraBackground className="bg-black [--aurora-color:#06b6d4]">
-          <HeaderContent />
+      {/* --- VERSIÓN PARA ESCRITORIO (CORREGIDA) --- */}
+      {/* 1. Contenedor principal con posicionamiento relativo */}
+      <div className="hidden md:block relative">
+        {/* 2. Capa del fondo: se posiciona de forma absoluta para llenar el contenedor */}
+        <AuroraBackground className="absolute inset-0 z-0 bg-black [--aurora-color:#06b6d4]">
+          {" "}
         </AuroraBackground>
+
+        {/* 3. Capa del contenido: se posiciona encima del fondo */}
+        <div className="relative z-10">
+          <HeaderContent />
+        </div>
       </div>
 
-      {/* --- VERSIÓN PARA MÓVIL (MODIFICADA) --- */}
+      {/* --- VERSIÓN PARA MÓVIL (Sin cambios) --- */}
       <div className="block md:hidden">
-        {/* 3. Reemplazamos el fondo negro simple por el DotBackground */}
         <DotBackgroundDemo>
           <HeaderContent />
         </DotBackgroundDemo>

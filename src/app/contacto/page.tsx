@@ -181,9 +181,6 @@ export default function ContactoPage() {
           {status && <p className="text-center mt-4 text-sm">{status}</p>}
         </div>
       </div>
-
-      {/* 4. Colocamos el componente de fondo al final. 
-          Gracias al z-index, se renderizará por detrás del contenido. */}
       <BackgroundBeams />
     </div>
   );
