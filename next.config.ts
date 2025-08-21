@@ -11,9 +11,14 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
       {
-        // Ya que estamos aquí, añadimos el de Unsplash que usamos en la Hero Section
         protocol: "https",
         hostname: "images.unsplash.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.shutterstock.com",
         port: "",
         pathname: "/**",
       },

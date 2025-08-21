@@ -18,6 +18,16 @@ export interface TeamMember {
   };
 }
 
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  imageUrl: string;
+  technologies: string[];
+  liveUrl?: string;
+}
+
 // Esta es nuestra función "mensajera".
 // Es una función asíncrona que va a la URL de nuestra API,
 // recoge los datos y nos los devuelve.
@@ -43,4 +53,12 @@ export const fetchTeam = async (): Promise<TeamMember[]> => {
   }
   const data = await response.json();
   return data;
+};
+
+export const fetchProjects = async (): Promise<Project[]> => {
+  const response = await fetch("/api/projects");
+  if (!response.ok) {
+    throw new Error("Failed to fetch projects");
+  }
+  return await response.json();
 };
