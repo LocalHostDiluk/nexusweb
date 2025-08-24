@@ -1,6 +1,7 @@
 import { DotBackgroundDemo } from "@/components/ui/dot-background";
 import { TypewriterEffect } from "@/components/ui/typewriter-effect";
 import { HeroSection } from "@/components/web/HeroSection";
+import { MobileHeroSection } from "@/components/web/MobileHeroSection";
 import { ProjectsSection } from "@/components/web/ProjectsSection";
 import { ServicesGrid } from "@/components/web/ServicesGrid";
 import { TeamMembers } from "@/components/web/TeamMembers";
@@ -19,8 +20,19 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSection />
-      <DotBackgroundDemo className="py-20 md:py-40 -mt-20 md:-mt-40">
+      {/* --- LÓGICA DE HERO RESPONSIVO --- */}
+
+      {/* 2. Versión para Escritorio (la que ya tenías) */}
+      <div className="hidden md:block">
+        <HeroSection />
+      </div>
+
+      {/* 3. Versión para Móvil (la nueva) */}
+      <div className="block md:hidden">
+        <MobileHeroSection />
+      </div>
+
+      <DotBackgroundDemo className="py-20 md:py-40">
         <TypewriterEffect words={words} className="text-4xl font-bold" />
         <div className="h-12"></div>
         <ServicesGrid limit={5} />
