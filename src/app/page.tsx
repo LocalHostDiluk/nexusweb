@@ -48,19 +48,6 @@ export default function HomePage() {
           <ProjectsSection />
         </div>
       </div>
-
-      <div className="py-20 bg-black">
-        <h2 className="text-4xl font-bold text-center mb-4">
-          Conoce a Nuestro Equipo
-        </h2>
-        <p className="text-lg text-neutral-400 max-w-2xl mx-auto text-center mb-16">
-          Somos un colectivo de mentes creativas y expertas en tecnología,
-          unidas por la pasión de construir soluciones excepcionales.
-        </p>
-        <div className="container mx-auto px-10">
-          <TeamMembers />
-        </div>
-      </div>
     </>
   );
 }
